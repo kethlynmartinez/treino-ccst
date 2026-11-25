@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino para o exame CCST</title>
+<meta name="description" content="Simulados de treino para o exame CCST Cybersecurity (100-160), com questões da apostila do Mulher Digital.">
+<link rel="icon" type="image/png" href="assets/cadeado.png">
+<script>
+  /* aplica o tema salvo antes do primeiro desenho (evita "piscar") */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ccst-treino-tema'); } catch (e) {}
+    if (t !== 'claro' && t !== 'escuro') {
+      t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
+    }
+    document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
+<!-- League Spartan (títulos). Se a fonte não estiver instalada e houver internet, é carregada daqui. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header id="topo"></header>
+<div class="barra-fixa" id="barra">
+  <div id="barraConteudo"></div>
+  <div class="aviso-tempo" id="avisoTempo" role="alert">Tempo esgotado — você ainda pode continuar respondendo; nenhuma resposta foi apagada.</div>
+</div>
+<main id="principal" tabindex="-1"></main>
+<footer>Conteúdo baseado na apostila do Mulher Digital · Questões transcritas da apostila de teoria e questões comentadas CCST 100-160</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitulo">
+  <h2 id="dlgTitulo"></h2>
+  <p id="dlgTexto"></p>
+  <div class="acoes">
+    <button class="btn" id="dlgNao" type="button"></button>
+    <button class="btn prim" id="dlgSim" type="button"></button>
+  </div>
+</dialog>
+
+<script src="js/questoes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
