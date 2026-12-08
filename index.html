@@ -17,10 +17,12 @@
     document.documentElement.setAttribute('data-tema', t);
   })();
 </script>
-<!-- League Spartan (títulos). Se a fonte não estiver instalada e houver internet, é carregada daqui. -->
+<!-- Fontes: Space Mono (títulos de janela, rótulos e números) e Atkinson Hyperlegible (texto).
+     Sem internet, o CSS cai para fontes do sistema. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap">
+<meta name="theme-color" content="#135a6b">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -33,12 +35,15 @@
 <main id="principal" tabindex="-1"></main>
 <footer>Conteúdo baseado na apostila do Mulher Digital · Questões transcritas da apostila de teoria e questões comentadas CCST 100-160</footer>
 
-<dialog id="dlg" aria-labelledby="dlgTitulo">
-  <h2 id="dlgTitulo"></h2>
-  <p id="dlgTexto"></p>
-  <div class="acoes">
-    <button class="btn" id="dlgNao" type="button"></button>
-    <button class="btn prim" id="dlgSim" type="button"></button>
+<dialog id="dlg" class="janela dialogo" aria-labelledby="dlgTitulo" aria-describedby="dlgTexto">
+  <div class="janela-barra" aria-hidden="true"><span class="janela-titulo">aviso.exe</span><span class="janela-botoes"><span class="jb jb-min"></span><span class="jb jb-max"></span><span class="jb jb-fechar"></span></span></div>
+  <div class="janela-corpo">
+    <h2 id="dlgTitulo"></h2>
+    <p id="dlgTexto"></p>
+    <div class="acoes">
+      <button class="btn" id="dlgNao" type="button"></button>
+      <button class="btn prim" id="dlgSim" type="button"></button>
+    </div>
   </div>
 </dialog>
 
