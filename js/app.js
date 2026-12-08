@@ -488,7 +488,7 @@
     const usado = set.resultado && set.resultado.tempoMs != null ? set.resultado.tempoMs : null;
     const li = id => {
       const q = POR_ID[id], i = SETS[k].indexOf(id);
-      return `<li><span class="t"><b>${esc(q.titulo)}</b> (Set ${k + 1}, nº ${i + 1}) — ${esc(resumo(q))}</span><button class="btn mini" data-acao="revisar" data-i="${i}" type="button">Revisar</button></li>`;
+      return `<li><span class="t"><b>${esc(q.titulo)}</b> (Set ${k + 1}, nº ${i + 1}) · ${esc(resumo(q))}</span><button class="btn mini" data-acao="revisar" data-i="${i}" type="button">Revisar</button></li>`;
     };
     $('principal').innerHTML = janela(`resultado_set_${String(k + 1).padStart(2, '0')}.log`, `
       <div class="res-topo"><div class="res-sprite">${img(OBJETOS[k % 4], `transform:rotate(${k % 2 ? 8 : -8}deg)${k % 2 ? ' scaleX(-1)' : ''}`)}${brilho('limao', 'b1')}${brilho('laranja', 'b2')}</div>
@@ -524,7 +524,7 @@
     const d = destaques(g.porTema);
     const melhores = (d.lista || []).slice().sort((a, b) => b.pct - a.pct || b.ok - a.ok).slice(0, 3);
     const piores = (d.lista || []).filter(t => t.pct < 100).sort((a, b) => a.pct - b.pct || b.erro - a.erro).slice(0, 3);
-    const item = t => `<li><b>${esc(TEMAS[t.tema].nome)}</b> — ${t.ok}/${t.total} (${fmtPct(t.pct)})</li>`;
+    const item = t => `<li><b>${esc(TEMAS[t.tema].nome)}</b> · ${t.ok}/${t.total} (${fmtPct(t.pct)})</li>`;
     $('principal').innerHTML = janela('parabens.exe', `
         <div class="fim-grupo" role="img" aria-label="Modem, cadeado, lupa e computador em pixel art">${brilho('limao', 'b1')}${grupoObjetos('encerra')}${brilho('laranja', 'b2')}</div>
         <h2>Você chegou até aqui! Continue revisando, respeite seu ritmo e confie no que aprendeu. Boa sorte na sua prova!</h2>`, { cls: 'fim-msg' }) +
